@@ -1,0 +1,27 @@
+# Python virtual environments
+.venv/
+.venv-*/
+venv/
+
+# Python cache and compiled files
+__pycache__/
+*.py[cod]
+
+# Test and tooling caches
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Python package metadata
+*.egg-info/
+
+# Local environment configuration
+.env
+
+# VS Code local workspace settings
+.vscode/
+
+# Legacy .NET build artifacts, if present
+.vs/
+bin/
+obj/
