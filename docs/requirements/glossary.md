@@ -1,6 +1,6 @@
 # DialysisLogDigitizer (DLD) – Glossary
 
-**Version:** 1.0  
+**Version:** 1.0
 **Last Updated:** October 2026  
 **Related Document:** requirements.md (v0.1)
 

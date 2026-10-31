@@ -1,8 +1,8 @@
 # DialysisLogDigitizer (DLD) – Requirements Specification
 
-**Version:** 0.1  
-**Last Updated:** October 2026  
-**Status:** Draft  
+**Version:** 0.1
+**Last Updated:** October 2026
+**Status:** Draft
 **Primary Language:** Python
 
 ---
