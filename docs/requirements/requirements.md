@@ -1,9 +1,8 @@
-# DialysisLogDigitizer (DLD) – Requirements Specification
+# DialysisLogDigitizer (DLD) – Requirements
 
-**Version:** 0.3  
+**Version:** 0.1  
 **Last Updated:** November 2026  
 **Status:** Draft  
-**Primary Language:** Python
 
 ---
 
@@ -15,13 +14,13 @@ DLD will provide a centralized application accessible through modern web browser
 
 The system will support multiple clinics and hospital locations, with site-specific access to forms, equipment records, users, and operational data.
 
-### Core Purpose
+### 1.1 Core Purpose
 
 Initial forms to be digitized:
 
-1. Chlorine Log
-2. Daily Machine Disinfection Log
-3. CWP (Central Water Purification) Daily Water Log
+- Chlorine Log
+- Daily Machine Disinfection Log
+- CWP (Central Water Purification) Daily Water Log
 
 Future forms may include, but are not limited to:
 
@@ -38,7 +37,7 @@ Staff will complete digital forms with:
 - Documented overrides and audit trails
 - Generation of printable and archivable PDF records
 
-### Long-Term Vision
+### 1.2 Long-Term Vision
 
 DLD will provide a scalable digital logging platform capable of supporting multiple dialysis clinics, acute dialysis departments, and hospital environments.
 
@@ -66,7 +65,7 @@ New sites, equipment categories, and log forms should be added through configura
 
 ## 3. Scope
 
-### In Scope (Phase 1)
+### 3.1 In Scope (Phase 1)
 
 - Digital versions of the three initial log forms.
 - Multi-site application architecture.
@@ -86,7 +85,7 @@ New sites, equipment categories, and log forms should be added through configura
 - Basic site status indicators.
 - Basic management analytics using stored application data.
 
-### Future Expansion
+### 3.2 Future Expansion
 
 - Additional clinics and hospital locations.
 - Acute dialysis department support.
@@ -98,7 +97,7 @@ New sites, equipment categories, and log forms should be added through configura
 - More configurable management dashboards.
 - Additional operational reporting and management tools.
 
-### Out of Scope (Phase 1)
+### 3.3 Out of Scope (Phase 1)
 
 - Integration with existing EMR or hospital information systems.
 - Offline-first / Progressive Web App (PWA) functionality.
@@ -125,107 +124,107 @@ New sites, equipment categories, and log forms should be added through configura
 
 - FR-08: System shall perform real-time validation of numeric fields against configurable acceptable ranges.
 - FR-09: Out-of-range values shall be clearly highlighted with visual indicators and warning messages.
-- FR-10: Users shall be able to override validation warnings with a documented reason when authorized.
-- FR-11: All overrides shall be recorded in the audit trail.
-- FR-12: Required fields must be completed before submission is allowed.
-- FR-13: Validation rules shall be configurable without requiring changes to unrelated application functionality.
+- FR-010: Users shall be able to override validation warnings with a documented reason when authorized.
+- FR-011: All overrides shall be recorded in the audit trail.
+- FR-012: Required fields must be completed before submission is allowed.
+- FR-013: Validation rules shall be configurable without requiring changes to unrelated application functionality.
 
 ### 4.3 Electronic Signatures and Initials
 
-- FR-14: System shall capture electronic signatures or initials for relevant form sections and individual log entries.
-- FR-15: Signature capture shall support touch input on tablets.
-- FR-16: Each signature or initial shall record the authenticated user, timestamp, and related form section or entry.
-- FR-17: Signed sections and entries shall be visually indicated as complete.
-- FR-18: Signed and submitted records shall be protected against unauthorized alteration.
-- FR-19: System shall verify that a user has the required role, site authorization, and current training qualification before permitting applicable signatures or initials.
-- FR-20: System shall prevent users from initialing log entries for which their required training is missing, expired, or otherwise invalid.
-- FR-21: Training authorization shall be applicable to the specific logging activity, form, or task as configured.
-- FR-22: System shall preserve the training qualification and authorization status associated with a completed signature or initial for historical verification.
+- FR-014: System shall capture electronic signatures or initials for relevant form sections and individual log entries.
+- FR-015: Signature capture shall support touch input on tablets.
+- FR-016: Each signature or initial shall record the authenticated user, timestamp, and related form section or entry.
+- FR-017: Signed sections and entries shall be visually indicated as complete.
+- FR-018: Signed and submitted records shall be protected against unauthorized alteration.
+- FR-019: System shall verify that a user has the required role, site authorization, and current training qualification before permitting applicable signatures or initials.
+- FR-020: System shall prevent users from initialing log entries for which their required training is missing, expired, or otherwise invalid.
+- FR-021: Training authorization shall be applicable to the specific logging activity, form, or task as configured.
+- FR-022: System shall preserve the training qualification and authorization status associated with a completed signature or initial for historical verification.
 
 ### 4.4 Training and Qualification Management
 
-- FR-23: System shall maintain training records associated with individual user accounts.
-- FR-24: Training records shall include, at minimum, the training category or subject, completion date, expiration date, and applicable user.
-- FR-25: System shall support annual training renewal requirements for designated logging activities.
-- FR-26: Authorized supervisors or administrators shall be able to record and update training completion information.
-- FR-27: System shall determine whether a user's training is current at the time of an applicable signature or initial.
-- FR-28: Expired or missing training shall prevent the user from initialing affected log entries.
-- FR-29: Training expiration shall not invalidate previously authorized signatures or submitted records.
-- FR-30: Training completion, renewal, expiration, and administrative changes shall be recorded in the audit trail.
-- FR-31: Authorized supervisors and administrators shall be able to review training status for users within their authorized sites.
+- FR-023: System shall maintain training records associated with individual user accounts.
+- FR-024: Training records shall include, at minimum, the training category or subject, completion date, expiration date, and applicable user.
+- FR-025: System shall support annual training renewal requirements for designated logging activities.
+- FR-026: Authorized supervisors or administrators shall be able to record and update training completion information.
+- FR-027: System shall determine whether a user's training is current at the time of an applicable signature or initial.
+- FR-028: Expired or missing training shall prevent the user from initialing affected log entries.
+- FR-029: Training expiration shall not invalidate previously authorized signatures or submitted records.
+- FR-030: Training completion, renewal, expiration, and administrative changes shall be recorded in the audit trail.
+- FR-031: Authorized supervisors and administrators shall be able to review training status for users within their authorized sites.
 
 ### 4.5 PDF Generation
 
-- FR-32: System shall generate a printable PDF of any completed form.
-- FR-33: PDF shall closely resemble the original paper form layout.
-- FR-34: PDF shall include all entered data, signatures, timestamps, and applicable validation information.
-- FR-35: Authorized users shall be able to download or print PDFs directly from their devices.
-- FR-36: Generated PDFs shall retain their association with the original site, form, equipment, and record.
+- FR-032: System shall generate a printable PDF of any completed form.
+- FR-033: PDF shall closely resemble the original paper form layout.
+- FR-034: PDF shall include all entered data, signatures, timestamps, and applicable validation information.
+- FR-035: Authorized users shall be able to download or print PDFs directly from their devices.
+- FR-036: Generated PDFs shall retain their association with the original site, form, equipment, and record.
 
 ### 4.6 Multi-Site Management
 
-- FR-37: System shall support multiple independent clinics and hospital locations.
-- FR-38: Each site shall have a unique identifier.
-- FR-39: Each submitted form shall be associated with the site where the record originated.
-- FR-40: Users shall be assigned access to one or more authorized sites.
-- FR-41: Users shall only access site records for which they have explicit authorization.
-- FR-42: Authorized administrative users shall be able to manage site information and user-site assignments.
-- FR-43: System shall support site-specific forms, equipment, training requirements, and operational configurations.
-- FR-44: System shall allow new sites to be added without requiring a separate application installation for each site, where centralized hosting is used.
+- FR-037: System shall support multiple independent clinics and hospital locations.
+- FR-038: Each site shall have a unique identifier.
+- FR-039: Each submitted form shall be associated with the site where the record originated.
+- FR-040: Users shall be assigned access to one or more authorized sites.
+- FR-041: Users shall only access site records for which they have explicit authorization.
+- FR-042: Authorized administrative users shall be able to manage site information and user-site assignments.
+- FR-043: System shall support site-specific forms, equipment, training requirements, and operational configurations.
+- FR-044: System shall allow new sites to be added without requiring a separate application installation for each site, where centralized hosting is used.
 
 ### 4.7 Authentication and Authorization
 
-- FR-45: System shall require individual user authentication before granting access to protected application functionality.
-- FR-46: Authentication shall support secure username/password access or an appropriately secured external authentication provider.
-- FR-47: System shall implement role-based access control.
-- FR-48: Minimum roles shall include:
+- FR-045: System shall require individual user authentication before granting access to protected application functionality.
+- FR-046: Authentication shall support secure username/password access or an appropriately secured external authentication provider.
+- FR-047: System shall implement role-based access control.
+- FR-048: Minimum roles shall include:
   - Technician
   - Supervisor
   - Administrator
-- FR-49: Permissions shall determine which actions users can perform, including creating, editing, signing, submitting, reviewing, correcting, and administering records.
-- FR-50: Site authorization shall be enforced independently of user role.
-- FR-51: Users with access to multiple sites shall be able to select or switch between authorized sites.
-- FR-52: System shall prevent unauthorized access to records by manipulating URLs, identifiers, or request parameters.
-- FR-53: Administrative access shall be restricted to appropriately authorized users.
-- FR-54: User access, training authorization, and permission changes shall be recorded in the audit trail.
+- FR-049: Permissions shall determine which actions users can perform, including creating, editing, signing, submitting, reviewing, correcting, and administering records.
+- FR-050: Site authorization shall be enforced independently of user role.
+- FR-051: Users with access to multiple sites shall be able to select or switch between authorized sites.
+- FR-052: System shall prevent unauthorized access to records by manipulating URLs, identifiers, or request parameters.
+- FR-053: Administrative access shall be restricted to appropriately authorized users.
+- FR-054: User access, training authorization, and permission changes shall be recorded in the audit trail.
 
 ### 4.8 Data and Audit Management
 
-- FR-55: System shall securely store all submitted forms and associated metadata.
-- FR-56: System shall maintain an audit log of key actions, including creation, editing, submission, overrides, signatures, corrections, training changes, and administrative changes.
-- FR-57: Audit records shall identify the user, action, timestamp, and affected record.
-- FR-58: Submitted records and their audit history shall be retained according to configurable retention requirements.
-- FR-59: System shall preserve the originating site and user identity throughout the record's lifecycle.
-- FR-60: Authorized users shall be able to retrieve historical records according to their permissions.
-- FR-61: System shall retain structured measurement data suitable for historical review and analytics.
+- FR-055: System shall securely store all submitted forms and associated metadata.
+- FR-056: System shall maintain an audit log of key actions, including creation, editing, submission, overrides, signatures, corrections, training changes, and administrative changes.
+- FR-057: Audit records shall identify the user, action, timestamp, and affected record.
+- FR-058: Submitted records and their audit history shall be retained according to configurable retention requirements.
+- FR-059: System shall preserve the originating site and user identity throughout the record's lifecycle.
+- FR-060: Authorized users shall be able to retrieve historical records according to their permissions.
+- FR-061: System shall retain structured measurement data suitable for historical review and analytics.
 
 ### 4.9 Site Status Monitoring
 
-- FR-62: System shall provide a visual status indicator for each site.
-- FR-63: Site status shall be calculated using applicable log completion timeliness and unresolved validation exceptions.
-- FR-64: Site status shall distinguish the following conditions:
+- FR-062: System shall provide a visual status indicator for each site.
+- FR-063: Site status shall be calculated using applicable log completion timeliness and unresolved validation exceptions.
+- FR-064: Site status shall distinguish the following conditions:
   - Normal: Required logs are current and no configured unresolved exceptions require attention.
   - Attention Required: Overdue, missing, or pending-review items exist.
   - Action Required: Serious unresolved exceptions require attention.
   - Insufficient Data: Available information is insufficient to determine site status.
-- FR-65: Site status shall be represented using a simple visual indicator, such as a color, symbol, and descriptive label.
-- FR-66: Authorized users shall be able to select a site indicator to review the records and conditions contributing to its status.
-- FR-67: Site status shall be based on recorded application data rather than manually selected status values.
-- FR-68: Site status shall not be represented as a determination of overall clinical safety or equipment fitness.
+- FR-065: Site status shall be represented using a simple visual indicator, such as a color, symbol, and descriptive label.
+- FR-066: Authorized users shall be able to select a site indicator to review the records and conditions contributing to its status.
+- FR-067: Site status shall be based on recorded application data rather than manually selected status values.
+- FR-068: Site status shall not be represented as a determination of overall clinical safety or equipment fitness.
 
 ### 4.10 Management Analytics
 
-- FR-69: System shall provide a basic analytics page for authorized management users.
-- FR-70: Initial analytics shall include:
+- FR-069: System shall provide a basic analytics page for authorized management users.
+- FR-070: Initial analytics shall include:
   - Log completion counts.
   - Overdue or missing logs.
   - Validation warnings and out-of-range measurements.
   - Documented validation overrides.
-- FR-71: Analytics shall support filtering by site, date range, and form type.
-- FR-72: System shall retain structured historical measurements to support basic trend analysis.
-- FR-73: Authorized management users shall be able to review historical data to identify recurring issues and operational trends.
-- FR-74: Analytics shall use existing DLD records and shall not require duplicate manual data entry.
-- FR-75: Analytics capabilities shall be expandable as management reporting needs evolve.
+- FR-071: Analytics shall support filtering by site, date range, and form type.
+- FR-072: System shall retain structured historical measurements to support basic trend analysis.
+- FR-073: Authorized management users shall be able to review historical data to identify recurring issues and operational trends.
+- FR-074: Analytics shall use existing DLD records and shall not require duplicate manual data entry.
+- FR-075: Analytics capabilities shall be expandable as management reporting needs evolve.
 
 ---
 
