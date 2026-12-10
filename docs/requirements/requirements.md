@@ -6,7 +6,7 @@
 
 ---
 
-## 1. Project Overview
+## 1. Overview
 
 DialysisLogDigitizer (DLD) is a secure, multi-site web application designed to convert paper-based dialysis, equipment maintenance, and water treatment logs into validated digital records.
 
@@ -244,39 +244,39 @@ New sites, equipment categories, and log forms should be added through configura
 - NFR-07: Form validation feedback must appear within 500ms under normal operating conditions.
 - NFR-08: PDF generation should complete in under 5 seconds for a typical form.
 - NFR-09: Application shall support concurrent users across multiple sites.
-- NFR-10: Performance shall remain acceptable as the number of sites, users, forms, and historical records increases.
+- NFR-010: Performance shall remain acceptable as the number of sites, users, forms, and historical records increases.
 
 ### 5.3 Reliability and Data Integrity
 
-- NFR-11: Data must not be lost due to accidental browser refresh or temporary network interruption during normal operation.
-- NFR-12: Incomplete form entries shall be saved through an appropriate draft-saving mechanism.
-- NFR-13: Submitted records shall be protected against unauthorized modification or deletion.
-- NFR-14: System shall support routine database backups and recovery.
-- NFR-15: Audit history shall be protected against unauthorized modification.
-- NFR-16: Site-specific records shall remain correctly associated with their originating site.
-- NFR-17: Historical training and authorization information shall remain available for verification of previously completed records.
-- NFR-18: Site status and analytics shall be derived from stored records and clearly reflect the reporting period and available data.
+- NFR-011: Data must not be lost due to accidental browser refresh or temporary network interruption during normal operation.
+- NFR-012: Incomplete form entries shall be saved through an appropriate draft-saving mechanism.
+- NFR-013: Submitted records shall be protected against unauthorized modification or deletion.
+- NFR-014: System shall support routine database backups and recovery.
+- NFR-015: Audit history shall be protected against unauthorized modification.
+- NFR-016: Site-specific records shall remain correctly associated with their originating site.
+- NFR-017: Historical training and authorization information shall remain available for verification of previously completed records.
+- NFR-018: Site status and analytics shall be derived from stored records and clearly reflect the reporting period and available data.
 
 ### 5.4 Security
 
-- NFR-19: All application access shall use HTTPS, including access over public Wi-Fi.
-- NFR-20: Authentication credentials shall be securely stored and protected.
-- NFR-21: User sessions shall use secure session-management practices, including appropriate expiration and protection against session theft.
-- NFR-22: Sensitive information, including signatures and any patient-related information, shall be protected at rest.
-- NFR-23: Authorization shall be enforced on the server for every protected operation.
-- NFR-24: Site-specific data shall be isolated so users cannot access another site's information without explicit authorization.
-- NFR-25: Public internet accessibility shall not permit anonymous access to protected records or administrative functionality.
-- NFR-26: System shall follow applicable organizational security requirements and relevant healthcare data protection requirements.
+- NFR-019: All application access shall use HTTPS, including access over public Wi-Fi.
+- NFR-020: Authentication credentials shall be securely stored and protected.
+- NFR-021: User sessions shall use secure session-management practices, including appropriate expiration and protection against session theft.
+- NFR-022: Sensitive information, including signatures and any patient-related information, shall be protected at rest.
+- NFR-023: Authorization shall be enforced on the server for every protected operation.
+- NFR-024: Site-specific data shall be isolated so users cannot access another site's information without explicit authorization.
+- NFR-025: Public internet accessibility shall not permit anonymous access to protected records or administrative functionality.
+- NFR-026: System shall follow applicable organizational security requirements and relevant healthcare data protection requirements.
 
 ### 5.5 Maintainability and Scalability
 
-- NFR-27: Solution shall be primarily written in Python.
-- NFR-28: Codebase shall follow modern Python best practices and be documented.
-- NFR-29: Validation limits, training requirements, and site-specific configurations shall be externalized rather than hard-coded.
-- NFR-30: New sites, equipment categories, and forms should be introduced with minimal impact on existing functionality.
-- NFR-31: Application architecture shall support centralized hosting and future growth.
-- NFR-32: Deployment shall minimize dependencies on individual clinic workstations and local network infrastructure.
-- NFR-33: Analytics and status monitoring shall be designed to allow additional reporting features without requiring fundamental changes to the application.
+- NFR-027: Solution shall be primarily written in Python.
+- NFR-028: Codebase shall follow modern Python best practices and be documented.
+- NFR-029: Validation limits, training requirements, and site-specific configurations shall be externalized rather than hard-coded.
+- NFR-030: New sites, equipment categories, and forms should be introduced with minimal impact on existing functionality.
+- NFR-031: Application architecture shall support centralized hosting and future growth.
+- NFR-032: Deployment shall minimize dependencies on individual clinic workstations and local network infrastructure.
+- NFR-033: Analytics and status monitoring shall be designed to allow additional reporting features without requiring fundamental changes to the application.
 
 ---
 
@@ -297,7 +297,7 @@ Technical decisions shall prioritize security, maintainability, portability, and
 
 ---
 
-## 7. Success Criteria (Phase 1)
+## 7. Acceptance Criteria (Phase 1)
 
 - All three initial forms can be completed on a tablet.
 - Real-time validation works correctly against defined limits.
