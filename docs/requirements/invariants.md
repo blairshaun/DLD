@@ -1,9 +1,12 @@
 # DialysisLogDigitizer (DLD) – Invariants
 
-**Version:** 1.1  
+**Version:** 0.1  
 **Last Updated:** November 2026  
-**Related Documents:** requirements.md (v0.3), glossary.md (v1.2), user_stories.md (v1.1)  
-**Status:** Draft
+**Status:** Draft  
+**Related Documents:** 
+- requirements.md (v0.1)
+- glossary.md (v0.1)
+- user_stories.md (v0.1)   
 
 Invariants are rules that must **always** be true in the system.
 
