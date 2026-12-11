@@ -3,6 +3,10 @@
 **Version:** 0.1  
 **Last Updated:** November 2026  
 **Status:** Draft  
+**Related Documents:** 
+- invariants.md (v0.1)
+- glossary.md (v0.1)
+- user_stories.md (v0.1)   
 
 ---
 
