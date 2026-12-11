@@ -100,7 +100,7 @@ It is not possible to have a "Signed" status without an associated signature.
 
 ## 4. Data and Audit Invariants
 
-**INV-10: Complete Audit Trail**
+**INV-010: Complete Audit Trail**
 
 Every significant action must generate an audit log entry containing:
 
@@ -124,7 +124,7 @@ Significant actions include:
 
 Audit records must be protected from unauthorized modification or deletion.
 
-**INV-11: No Silent Data Loss**
+**INV-011: No Silent Data Loss**
 
 The system must protect entered form data from being silently lost during normal application use.
 
@@ -133,7 +133,7 @@ The system must protect entered form data from being silently lost during normal
 - If a network interruption or application error prevents data from being saved, the user must be warned.
 - The system must not indicate that data has been saved or submitted when the operation has failed.
 
-**INV-12: PDF Fidelity**
+**INV-012: PDF Fidelity**
 
 A generated PDF must accurately reflect the specific form record and version at the time of generation, including:
 
@@ -150,7 +150,7 @@ Generating a PDF must not modify the underlying form record.
 
 ## 5. Security and Access Invariants
 
-**INV-13: Authentication Required**
+**INV-013: Authentication Required**
 
 No protected form data can be viewed, created, edited, or submitted without a successfully authenticated user session.
 
@@ -166,7 +166,7 @@ Initial roles include:
 
 Permission checks must be enforced by the backend on every applicable request. User interface restrictions alone are insufficient.
 
-**INV-15: Site Access Isolation**
+**INV-015: Site Access Isolation**
 
 A user can only access records, equipment, and other protected information associated with sites to which they are authorized.
 
@@ -175,7 +175,7 @@ A user can only access records, equipment, and other protected information assoc
 - Users assigned to multiple sites may access records from those authorized sites.
 - Unauthorized cross-site access must be prevented.
 
-**INV-16: Combined Authorization Requirements**
+**INV-016: Combined Authorization Requirements**
 
 Permission to perform an action must account for all applicable authorization requirements:
 
@@ -190,7 +190,7 @@ Satisfying one authorization requirement does not automatically satisfy the othe
 
 ## 6. Training and Qualification Invariants
 
-**INV-17: Training Authorization Is Activity-Specific**
+**INV-017: Training Authorization Is Activity-Specific**
 
 Training requirements must be associated with specific activities rather than automatically applied to every form.
 
@@ -202,7 +202,7 @@ Under the current company policy:
 
 The system must enforce the applicable training requirement before permitting a restricted activity.
 
-**INV-18: Current Training Required for Restricted Activities**
+**INV-018: Current Training Required for Restricted Activities**
 
 A user cannot perform or initial an activity requiring training when the applicable training qualification is:
 
@@ -212,7 +212,7 @@ A user cannot perform or initial an activity requiring training when the applica
 
 Training authorization must be verified when the restricted activity is performed, not merely when the user logs into DLD.
 
-**INV-19: Training History Must Be Preserved**
+**INV-019: Training History Must Be Preserved**
 
 Training renewals and changes must not destroy previous qualification records.
 
@@ -221,7 +221,7 @@ Training renewals and changes must not destroy previous qualification records.
 - Expiration prevents future authorization for applicable activities until the qualification is renewed.
 - Expiration does not retroactively invalidate log entries properly authorized when they were completed.
 
-**INV-20: Training Requirements Must Support Future Expansion**
+**INV-020: Training Requirements Must Support Future Expansion**
 
 The system must support additional training categories and activity restrictions as company policies evolve.
 
@@ -231,7 +231,7 @@ Adding a new training requirement must not unintentionally impose that requireme
 
 ## 7. Site Status and Analytics Invariants
 
-**INV-21: Site Status Must Reflect Actual Records**
+**INV-021: Site Status Must Reflect Actual Records**
 
 A site's operational status must be derived from actual stored log and validation data.
 
@@ -239,7 +239,7 @@ A site's operational status must be derived from actual stored log and validatio
 - Initial status levels are Normal, Attention Required, Action Required, and Insufficient Data.
 - Status indicators must not be presented as clinical safety determinations.
 
-**INV-22: Analytics Must Be Based on Stored Data**
+**INV-022: Analytics Must Be Based on Stored Data**
 
 Management analytics must be derived from actual DLD records.
 
@@ -252,7 +252,7 @@ Management analytics must be derived from actual DLD records.
 
 ## 8. System-Wide Invariants
 
-**INV-23: Single Source of Truth**
+**INV-023: Single Source of Truth**
 
 There is only one authoritative source record for any given form submission.
 
@@ -260,7 +260,7 @@ There is only one authoritative source record for any given form submission.
 - Amendments must remain associated with the original submission.
 - Duplicate or conflicting records must not silently replace authoritative records.
 
-**INV-24: Timestamp Accuracy**
+**INV-024: Timestamp Accuracy**
 
 All timestamps recorded by the system, including form creation, submission, signatures, and audit entries, must use a consistent and reliable time source.
 
