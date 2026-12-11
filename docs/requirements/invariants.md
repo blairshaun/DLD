@@ -16,7 +16,7 @@ These are non-negotiable constraints that the software must enforce at all times
 
 ## 1. Form State Invariants
 
-**INV-01: Form Status Consistency**
+### INV-01: Form Status Consistency
 
 A form must always be in exactly one of the following states:
 
