@@ -3,34 +3,31 @@
 from __future__ import annotations
 
 from contextlib import asynccontextmanager
-from pathlib import Path
 
 from fastapi import Depends, FastAPI, Form, HTTPException, Request
 from fastapi.responses import HTMLResponse, JSONResponse, RedirectResponse
-from fastapi.templating import Jinja2Templates
+from fastapi.staticfiles import StaticFiles
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from dld.auth import (
     LoginRequired,
-    apply_csrf_cookie,
     apply_session_cookie,
     attempt_login,
     clear_auth_cookies,
     csrf_matches,
-    csrf_token_for,
     find_valid_session,
     require_page_user,
-    require_site_assignment,
     revoke_current_session,
 )
 from dld.db import get_db, init_engine, require_schema
 from dld.forms import get_available_forms
 from dld.integrity import install_integrity_guards
+from dld.log_pages import router as log_router
+from dld.log_service import forms_for_site
 from dld.models import Site, User, UserSite
 from dld.settings import get_settings
-
-TEMPLATES = Jinja2Templates(directory=str(Path(__file__).resolve().parent / "templates"))
+from dld.ui import STATIC_DIR, render, wants_html
 
 install_integrity_guards()
 
@@ -43,24 +40,8 @@ async def lifespan(app: FastAPI):
 
 
 app = FastAPI(title="DialysisLogDigitizer", lifespan=lifespan)
-
-
-def render(request: Request, template_name: str, *, status_code: int = 200, **context):
-    token, fresh = csrf_token_for(request)
-    context["csrf_token"] = token
-    response = TEMPLATES.TemplateResponse(
-        request,
-        template_name,
-        context,
-        status_code=status_code,
-    )
-    if fresh:
-        apply_csrf_cookie(response, token)
-    return response
-
-
-def wants_html(request: Request) -> bool:
-    return "text/html" in request.headers.get("accept", "")
+app.include_router(log_router)
+app.mount("/static", StaticFiles(directory=str(STATIC_DIR)), name="static")
 
 
 @app.exception_handler(LoginRequired)
@@ -156,36 +137,15 @@ def home(
     user: User = Depends(require_page_user),
     db: Session = Depends(get_db),
 ):
+    sites = assigned_sites(db, user)
+    sole_site = sites[0] if len(sites) == 1 else None
+    open_codes = [form.code for form in forms_for_site(db, sole_site)] if sole_site else []
     return render(
         request,
         "home.html",
         user=user,
         forms=get_available_forms(),
-        sites=assigned_sites(db, user),
+        sites=sites,
+        sole_site=sole_site,
+        open_codes=open_codes,
     )
-
-
-@app.get("/forms/{form_id}", response_class=HTMLResponse)
-def open_form(
-    form_id: str,
-    request: Request,
-    user: User = Depends(require_page_user),
-):
-    selected = next((form for form in get_available_forms() if form["id"] == form_id), None)
-    if selected is None:
-        raise HTTPException(status_code=404, detail="Form not found")
-    return render(request, "form.html", user=user, form=selected)
-
-
-@app.get("/sites/{site_id}", response_class=HTMLResponse)
-def site_page(
-    site_id: int,
-    request: Request,
-    user: User = Depends(require_page_user),
-    db: Session = Depends(get_db),
-):
-    require_site_assignment(db, user, site_id)
-    site = db.get(Site, site_id)
-    if site is None:
-        raise HTTPException(status_code=404, detail="Site not found")
-    return render(request, "site.html", user=user, site=site)

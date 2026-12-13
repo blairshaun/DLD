@@ -32,23 +32,14 @@ def test_home_page_displays_all_three_forms(auth_client):
     assert "CWP Daily Water Log" in response.text
 
 
-def test_selecting_form_opens_its_placeholder_page(auth_client):
+def test_old_form_url_is_not_a_log(auth_client):
     response = auth_client.get("/forms/chlorine")
 
-    assert response.status_code == 200
-    assert "Chlorine Log" in response.text
-    assert "not yet implemented" in response.text
-
-
-def test_unknown_form_is_not_found(auth_client):
-    response = auth_client.get("/forms/not-a-form")
-
     assert response.status_code == 404
-    assert "Form not found" in response.text
 
 
 def test_form_page_requires_sign_in(client):
-    response = client.get("/forms/chlorine", follow_redirects=False)
+    response = client.get("/sites/1/forms/chlorine", follow_redirects=False)
 
     assert response.status_code == 303
     assert response.headers["location"] == "/login"

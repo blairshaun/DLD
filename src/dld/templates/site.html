@@ -1,8 +1,48 @@
 {% extends "base.html" %}
 {% block title %}{{ site.name }}{% endblock %}
 {% block body %}
+{% include "partials/who.html" %}
+<p><a href="/">Back to home</a></p>
 <h1>{{ site.name }}</h1>
 <p>Site code: {{ site.code }}</p>
 <p>Timezone: {{ site.timezone }}</p>
-<p><a href="/">Back to available forms</a></p>
+<h2>Logs</h2>
+{% if forms %}
+<ul>
+    {% for form in forms %}
+    <li>
+        <a href="/sites/{{ site.id }}/forms/{{ form.code }}">{{ form.name }}</a>
+        {% if form.also_known_as %}<span class="meta">Also called {{ form.also_known_as }}.</span>{% endif %}
+    </li>
+    {% endfor %}
+</ul>
+{% else %}
+<p class="notice">No logs are set up for this clinic yet.</p>
+{% endif %}
+<h2>Drafts</h2>
+{% if drafts %}
+<ul>
+    {% for item in drafts %}
+    <li>
+        <a href="{{ item.href }}">{{ item.name }}{% if item.subject %} · {{ item.subject }}{% endif %} · {{ item.when }}</a>
+        <span class="meta">{{ item.status }}</span>
+    </li>
+    {% endfor %}
+</ul>
+{% else %}
+<p class="meta">No drafts.</p>
+{% endif %}
+<h2>Submitted logs</h2>
+{% if submitted %}
+<ul>
+    {% for item in submitted %}
+    <li>
+        <a href="{{ item.href }}">{{ item.name }}{% if item.subject %} · {{ item.subject }}{% endif %} · {{ item.when }}</a>
+        <span class="meta">{{ item.status }}</span>
+    </li>
+    {% endfor %}
+</ul>
+{% else %}
+<p class="meta">No submitted logs.</p>
+{% endif %}
 {% endblock %}

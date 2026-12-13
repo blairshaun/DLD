@@ -27,5 +27,15 @@ AUTH_LOGIN_FAILED = "auth.login_failed"
 AUTH_LOGOUT = "auth.logout"
 AUTH_LOCKOUT = "auth.lockout"
 
+ACTION_FORM_DRAFT_SAVED = "form.draft_saved"
+ACTION_FORM_DRAFT_DISCARDED = "form.draft_discarded"
+ACTION_FORM_SUBMITTED = "form.submitted"
+ACTION_OVERRIDE_REQUESTED = "override.requested"
+ACTION_OVERRIDE_APPROVED = "override.approved"
+
+OVERRIDE_PENDING = "pending_review"
+OVERRIDE_APPROVED = "approved"
+OVERRIDE_REJECTED = "rejected"
+
 INVALID_LOGIN_MESSAGE = "Invalid username or password."
 LOCKED_MESSAGE = "This account is locked. Try again later."

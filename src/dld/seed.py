@@ -7,8 +7,10 @@ Run after the migration:
 
 from __future__ import annotations
 
+import json
 import sys
-from datetime import date, timedelta
+from datetime import timedelta
+from pathlib import Path
 
 from sqlalchemy import inspect, select
 from sqlalchemy.orm import Session
@@ -26,10 +28,12 @@ from dld.constants import (
     TRAINING_VALIDITY_DAYS,
 )
 from dld.db import get_sessionmaker, init_engine, utcnow
+from dld.form_engine import validate_template
 from dld.forms import FORM_CATALOG
 from dld.integrity import install_integrity_guards
 from dld.models import FormDefinition, Site, TrainingRecord, User, UserSite
 from dld.passwords import hash_password
+from dld.time import local_today
 
 DEMO_SITE_CODE = "demo"
 DEMO_SITE_NAME = "Demo Clinic"
@@ -89,11 +93,20 @@ _ACTIVITIES = (
 )
 
 
-def _field_schema(label: str) -> dict:
-    return {
-        "sections": [{"key": "main", "label": label, "requires_signature": True}],
-        "fields": [],
+def _template_parts(code: str) -> tuple[dict, dict]:
+    """Load one placeholder template. The engine never branches on this code."""
+    path = Path(__file__).resolve().parent / "form_templates" / f"{code}.json"
+    document = json.loads(path.read_text(encoding="utf-8"))
+    schema = {
+        "sections": document.get("sections", []),
+        "fields": document.get("fields", []),
     }
+    alias = document.get("also_known_as")
+    if isinstance(alias, str) and alias.strip():
+        schema["also_known_as"] = alias.strip()
+    limits = document.get("validation_limits") or {}
+    validate_template(schema, limits)
+    return schema, limits
 
 
 def seed(db: Session) -> None:
@@ -105,7 +118,7 @@ def seed(db: Session) -> None:
             code=DEMO_SITE_CODE,
             name=DEMO_SITE_NAME,
             timezone=DEMO_TIMEZONE,
-            active_from=date.today(),
+            active_from=local_today(DEMO_TIMEZONE),
             is_active=True,
             config={
                 "required_form_codes": [form["id"] for form in FORM_CATALOG],
@@ -118,8 +131,15 @@ def seed(db: Session) -> None:
         db.flush()
 
     for form in FORM_CATALOG:
+        schema, limits = _template_parts(form["id"])
         existing = db.scalar(select(FormDefinition).where(FormDefinition.code == form["id"]))
         if existing is not None:
+            # Fill a definition that was stored before the placeholder fields existed.
+            # A clinic template that already has fields is left alone.
+            if not (existing.field_schema or {}).get("fields"):
+                existing.field_schema = schema
+                existing.validation_limits = limits
+                existing.updated_at = now
             continue
         details = _FORM_DETAILS[form["id"]]
         db.add(
@@ -130,8 +150,8 @@ def seed(db: Session) -> None:
                 cadence=CADENCE_DAILY,
                 repeat_per=details["repeat_per"],
                 template_name=details["template_name"],
-                field_schema=_field_schema(form["name"]),
-                validation_limits={},
+                field_schema=schema,
+                validation_limits=limits,
                 training_activity_code=details["training_activity_code"],
                 training_activity_name=details["training_activity_name"],
                 training_validity_days=details["training_validity_days"],
@@ -180,7 +200,7 @@ def seed(db: Session) -> None:
                 )
             )
 
-    completed_on = date.today()
+    completed_on = local_today(DEMO_TIMEZONE)
     expires_on = completed_on + timedelta(days=TRAINING_VALIDITY_DAYS)
     for user in users.values():
         for activity_code, activity_name in _ACTIVITIES:

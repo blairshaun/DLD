@@ -36,6 +36,12 @@ def test_seed_is_idempotent_and_can_sign_in(client, db_session):
     water = db_session.scalar(select(FormDefinition).where(FormDefinition.code == "cwp_water"))
     assert chlorine.training_activity_code == "total_chlorine_log"
     assert chlorine.repeat_per == "site"
+    assert chlorine.validation_limits["total_chlorine"]["max"] == 0.1
+    assert chlorine.validation_limits["total_chlorine"]["max_inclusive"] is False
+    assert any(field["key"] == "total_chlorine" for field in chlorine.field_schema["fields"])
+    assert machine.field_schema["fields"]
+    assert machine.field_schema["also_known_as"] == "Machine Maintenance Log"
+    assert water.field_schema["fields"]
     assert machine.training_activity_code is None
     assert machine.repeat_per == "equipment"
     assert water.training_activity_code == "cwp_daily_water_log"
@@ -46,6 +52,41 @@ def test_seed_is_idempotent_and_can_sign_in(client, db_session):
     assert home.status_code == 200
     assert "Demo Clinic" in home.text
     assert "Demo Technician" in home.text
+
+
+def test_seed_fills_empty_templates_and_keeps_edited_ones(db_session):
+    seed(db_session)
+    db_session.commit()
+    chlorine = db_session.scalar(select(FormDefinition).where(FormDefinition.code == "chlorine"))
+    chlorine.field_schema = {"sections": [], "fields": []}
+    chlorine.validation_limits = {}
+    db_session.commit()
+
+    seed(db_session)
+    db_session.commit()
+    db_session.refresh(chlorine)
+
+    assert chlorine.validation_limits["total_chlorine"]["max"] == 0.1
+    chlorine.field_schema = {
+        "sections": [{"key": "main", "label": "Main", "requires_signature": True}],
+        "fields": [
+            {
+                "key": "total_chlorine",
+                "label": "Total Chlorine",
+                "section_key": "main",
+                "data_type": "number",
+                "required": True,
+            }
+        ],
+    }
+    chlorine.validation_limits = {"total_chlorine": {"max": 5}}
+    db_session.commit()
+
+    seed(db_session)
+    db_session.commit()
+    db_session.refresh(chlorine)
+
+    assert chlorine.validation_limits["total_chlorine"]["max"] == 5
 
 
 def test_readme_lists_the_local_commands_and_demo_passwords():

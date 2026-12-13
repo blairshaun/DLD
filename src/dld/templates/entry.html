@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}{{ definition.name }}{% endblock %}
+{% block body %}
+{% include "partials/who.html" %}
+<p><a href="/sites/{{ site.id }}">Back to {{ site.name }}</a></p>
+<h1>{{ definition.name }}</h1>
+{% if also_known_as %}<p class="meta">Also called {{ also_known_as }}.</p>{% endif %}
+<p class="meta">{{ site.name }} · {{ log_date }}{% if machine %} · {{ machine }}{% endif %} · {{ status_label }}</p>
+{% if banner %}
+<p class="{{ banner[1] }}">{{ banner[0] }}</p>
+{% endif %}
+{% if schema_error %}
+<p class="error">{{ schema_error }}</p>
+{% else %}
+    {% if locked %}
+    <p class="notice">This log is locked. A correction later is a separate amendment. That step is not available yet.</p>
+    {% if submitted_line %}<p>{{ submitted_line }}</p>{% endif %}
+    {% elif block %}
+    <p class="error">{{ block }}</p>
+    {% endif %}
+    <form method="post" action="/sites/{{ site.id }}/entries/{{ entry.id }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        {% for group in groups %}
+        <section>
+            <h2>{{ group.section.label }}</h2>
+            {% if group.section.help %}<p class="meta">{{ group.section.help }}</p>{% endif %}
+            {% for field in group.fields %}
+            {% include "partials/field.html" %}
+            {% endfor %}
+            {% if editable and group.section.requires_signature %}
+            <p class="notice">Signature for this section comes in a later update. You can still submit these readings.</p>
+            {% endif %}
+        </section>
+        {% endfor %}
+        {% if editable %}
+        <div class="row-actions">
+            <button type="submit" name="intent" value="save">Save draft</button>
+            <button type="submit" name="intent" value="submit" class="confirm">Submit</button>
+        </div>
+        {% endif %}
+    </form>
+    {% if editable %}
+    <form method="post" action="/sites/{{ site.id }}/entries/{{ entry.id }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        <button type="submit" name="intent" value="discard" class="danger" onclick="return confirm('Discard this draft?');">Discard draft</button>
+    </form>
+    {% endif %}
+{% endif %}
+{% endblock %}

@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}{{ definition.name }}{% endblock %}
+{% block body %}
+{% include "partials/who.html" %}
+<p><a href="/sites/{{ site.id }}">Back to {{ site.name }}</a></p>
+<h1>{{ definition.name }}</h1>
+{% if also_known_as %}<p class="meta">Also called {{ also_known_as }}.</p>{% endif %}
+{% if error %}<p class="error">{{ error }}</p>{% endif %}
+{% if block %}
+<p class="error">{{ block }}</p>
+{% elif schema_error %}
+<p class="error">{{ schema_error }}</p>
+{% elif needs_machine and not equipment %}
+<p class="error">No machines are set up for this clinic.</p>
+{% else %}
+<form method="post" action="/sites/{{ site.id }}/forms/{{ definition.code }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    <label for="log_date">Log date
+        <input id="log_date" name="log_date" type="date" value="{{ default_date }}" required>
+    </label>
+    {% if needs_machine %}
+    <label for="subject_key">Machine
+        <select id="subject_key" name="subject_key" required>
+            {% if equipment|length != 1 %}<option value="">Select a machine</option>{% endif %}
+            {% for key, name in equipment %}
+            <option value="{{ key }}" {% if equipment|length == 1 %}selected{% endif %}>{{ name }}</option>
+            {% endfor %}
+        </select>
+    </label>
+    {% else %}
+    <input type="hidden" name="subject_key" value="">
+    {% endif %}
+    <button type="submit">Open draft</button>
+</form>
+<p class="meta">You can discard a draft and start again if the date is wrong.</p>
+{% endif %}
+{% endblock %}
