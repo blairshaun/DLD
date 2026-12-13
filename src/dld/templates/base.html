@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Dialysis Log Digitizer{% endblock %}</title>
+    <style>
+        body {
+            margin: 0;
+            background: #f4f7fb;
+            color: #1c2430;
+            font-family: "Segoe UI", "Noto Sans", sans-serif;
+            font-size: 1.125rem;
+            line-height: 1.5;
+        }
+        main {
+            max-width: 40rem;
+            margin: 0 auto;
+            padding: 1.5rem;
+        }
+        h1, h2 { line-height: 1.3; }
+        a { color: #0b5cab; }
+        label { display: block; font-weight: 700; margin-top: 1rem; }
+        input {
+            font: inherit;
+            width: 100%;
+            box-sizing: border-box;
+            padding: 0.75rem;
+            margin-top: 0.35rem;
+        }
+        button, .button {
+            font: inherit;
+            display: inline-block;
+            margin-top: 1.25rem;
+            padding: 0.75rem 1.25rem;
+            background: #0b5cab;
+            color: #fff;
+            border: 0;
+            border-radius: 0.4rem;
+            text-decoration: none;
+        }
+        .error, .notice {
+            padding: 0.75rem 1rem;
+            border-radius: 0.4rem;
+        }
+        .error { background: #fde8e8; }
+        .notice { background: #e7eef8; }
+        ul { padding-left: 1.25rem; }
+        li { margin: 0.6rem 0; }
+        .who { display: flex; justify-content: space-between; gap: 1rem; align-items: center; }
+        .who form { margin: 0; }
+        .who button { margin-top: 0; }
+    </style>
+</head>
+<body>
+<main>
+    {% block body %}{% endblock %}
+</main>
+</body>
+</html>
