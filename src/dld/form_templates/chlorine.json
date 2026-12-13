@@ -1,0 +1,44 @@
+{
+  "sections": [
+    {
+      "key": "readings",
+      "label": "Readings",
+      "requires_signature": true,
+      "help": "Placeholder section. The paper chlorine log will replace these fields."
+    }
+  ],
+  "fields": [
+    {
+      "key": "total_chlorine",
+      "label": "Total Chlorine",
+      "section_key": "readings",
+      "data_type": "number",
+      "required": true,
+      "unit": "ppm",
+      "help": "In range when below 0.1 ppm. 0.1 or above is over the limit and must be flagged for review."
+    },
+    {
+      "key": "sample_point",
+      "label": "Sample point",
+      "section_key": "readings",
+      "data_type": "text",
+      "required": true,
+      "help": "Where the sample was taken."
+    },
+    {
+      "key": "notes",
+      "label": "Notes",
+      "section_key": "readings",
+      "data_type": "text",
+      "required": false,
+      "multiline": true
+    }
+  ],
+  "validation_limits": {
+    "total_chlorine": {
+      "min": 0,
+      "max": 0.1,
+      "max_inclusive": false
+    }
+  }
+}

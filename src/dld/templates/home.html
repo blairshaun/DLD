@@ -1,13 +1,7 @@
 {% extends "base.html" %}
 {% block title %}Dialysis Log Digitizer{% endblock %}
 {% block body %}
-<div class="who">
-    <p>Signed in as <strong>{{ user.display_name }}</strong> ({{ user.role }})</p>
-    <form method="post" action="/logout">
-        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
-        <button type="submit">Sign out</button>
-    </form>
-</div>
+{% include "partials/who.html" %}
 <h1>Dialysis Log Digitizer</h1>
 <h2>Your sites</h2>
 {% if sites %}
@@ -20,9 +14,18 @@
 <p class="notice">No clinic is assigned to this account yet.</p>
 {% endif %}
 <h2>Select a log form</h2>
+{% if sites|length > 1 %}
+<p class="notice">Open a clinic to pick a log.</p>
+{% endif %}
 <ul>
     {% for form in forms %}
-    <li><a href="/forms/{{ form.id }}">{{ form.name }}</a></li>
+    <li>
+        {% if sole_site and form.id in open_codes %}
+        <a href="/sites/{{ sole_site.id }}/forms/{{ form.id }}">{{ form.name }}</a>
+        {% else %}
+        {{ form.name }}
+        {% endif %}
+    </li>
     {% endfor %}
 </ul>
 {% endblock %}

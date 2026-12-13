@@ -1,0 +1,72 @@
+<div class="field{% if field.out_of_range %} out-of-range{% endif %}" id="field-{{ field.key }}">
+    <label for="input-{{ field.key }}">
+        {{ field.label }}
+        {% if field.required %}<span class="required">Required</span>{% endif %}
+        {% if field.unit %}<span class="meta">({{ field.unit }})</span>{% endif %}
+    </label>
+    {% if field.help %}<p class="meta">{{ field.help }}</p>{% endif %}
+    {% if field.range_text %}<p class="range">{{ field.range_text }}</p>{% endif %}
+    {% if editable %}
+        {% if field.data_type == "choice" %}
+        <select
+            id="input-{{ field.key }}"
+            name="field__{{ field.key }}"
+            autocomplete="off"
+            hx-post="/sites/{{ site.id }}/entries/{{ entry.id }}/fields/{{ field.key }}/check"
+            hx-trigger="change"
+            hx-target="#field-{{ field.key }}"
+            hx-swap="outerHTML"
+            hx-include="closest form"
+        >
+            <option value="">Select</option>
+            {% for value, label in field.options %}
+            <option value="{{ value }}" {% if field.value == value %}selected{% endif %}>{{ label }}</option>
+            {% endfor %}
+        </select>
+        {% elif field.multiline %}
+        <textarea
+            id="input-{{ field.key }}"
+            name="field__{{ field.key }}"
+            maxlength="2000"
+            autocomplete="off"
+        >{{ field.value }}</textarea>
+        {% else %}
+        <input
+            id="input-{{ field.key }}"
+            name="field__{{ field.key }}"
+            {% if field.data_type == "date" %}type="date"{% else %}type="text"{% endif %}
+            {% if field.data_type == "number" %}inputmode="decimal"{% endif %}
+            {% if field.data_type == "integer" %}inputmode="numeric"{% endif %}
+            {% if field.data_type == "text" %}maxlength="2000"{% endif %}
+            value="{{ field.value }}"
+            autocomplete="off"
+            {% if field.data_type == "number" or field.data_type == "integer" or field.data_type == "date" %}
+            hx-post="/sites/{{ site.id }}/entries/{{ entry.id }}/fields/{{ field.key }}/check"
+            hx-trigger="blur, change"
+            hx-target="#field-{{ field.key }}"
+            hx-swap="outerHTML"
+            hx-include="closest form"
+            {% endif %}
+        >
+        {% endif %}
+        {% if field.error %}<p class="field-error">{{ field.error }}</p>{% endif %}
+        {% if field.warning %}<p class="warning">{{ field.warning }}</p>{% endif %}
+        {% if field.out_of_range %}
+        <label for="reason-{{ field.key }}">Reason for review
+            <input
+                id="reason-{{ field.key }}"
+                name="reason__{{ field.key }}"
+                maxlength="1000"
+                value="{{ field.reason }}"
+                autocomplete="off"
+            >
+        </label>
+        {% if field.reason_hint %}<p class="meta">{{ field.reason_hint }}</p>{% endif %}
+        {% endif %}
+    {% else %}
+        <p class="reading">{{ field.display }}{% if field.unit and field.value %} {{ field.unit }}{% endif %}</p>
+        {% if field.warning %}<p class="warning">{{ field.warning }}</p>{% endif %}
+        {% if field.review_note %}<p class="warning">{{ field.review_note }}</p>{% endif %}
+        {% if field.reason %}<p>Reason: {{ field.reason }}</p>{% endif %}
+    {% endif %}
+</div>

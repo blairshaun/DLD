@@ -1,0 +1,48 @@
+{
+  "sections": [
+    {
+      "key": "water",
+      "label": "Water checks",
+      "requires_signature": true,
+      "help": "Placeholder section. The paper CWP log will replace these fields."
+    }
+  ],
+  "fields": [
+    {
+      "key": "conductivity",
+      "label": "Conductivity",
+      "section_key": "water",
+      "data_type": "number",
+      "required": true,
+      "unit": "µS/cm",
+      "help": "Placeholder limit until the paper log arrives."
+    },
+    {
+      "key": "temperature",
+      "label": "Temperature",
+      "section_key": "water",
+      "data_type": "number",
+      "required": false,
+      "unit": "°C",
+      "help": "Optional. A number outside the placeholder range is flagged."
+    },
+    {
+      "key": "notes",
+      "label": "Notes",
+      "section_key": "water",
+      "data_type": "text",
+      "required": false,
+      "multiline": true
+    }
+  ],
+  "validation_limits": {
+    "conductivity": {
+      "min": 0,
+      "max": 20
+    },
+    "temperature": {
+      "min": 10,
+      "max": 35
+    }
+  }
+}
