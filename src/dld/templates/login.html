@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Sign in · Dialysis Log Digitizer{% endblock %}
+{% block body %}
+<h1>Dialysis Log Digitizer</h1>
+<p>Sign in with your own account.</p>
+{% if error %}
+<p class="error">{{ error }}</p>
+{% endif %}
+<form method="post" action="/login">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    <label for="username">Username
+        <input id="username" name="username" autocomplete="username" required maxlength="128">
+    </label>
+    <label for="password">Password
+        <input id="password" name="password" type="password" autocomplete="current-password" required maxlength="256">
+    </label>
+    <button type="submit">Sign in</button>
+</form>
+{% endblock %}

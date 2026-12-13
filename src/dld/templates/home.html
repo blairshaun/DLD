@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Dialysis Log Digitizer{% endblock %}
+{% block body %}
+<div class="who">
+    <p>Signed in as <strong>{{ user.display_name }}</strong> ({{ user.role }})</p>
+    <form method="post" action="/logout">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        <button type="submit">Sign out</button>
+    </form>
+</div>
+<h1>Dialysis Log Digitizer</h1>
+<h2>Your sites</h2>
+{% if sites %}
+<ul>
+    {% for site in sites %}
+    <li><a href="/sites/{{ site.id }}">{{ site.name }}</a></li>
+    {% endfor %}
+</ul>
+{% else %}
+<p class="notice">No clinic is assigned to this account yet.</p>
+{% endif %}
+<h2>Select a log form</h2>
+<ul>
+    {% for form in forms %}
+    <li><a href="/forms/{{ form.id }}">{{ form.name }}</a></li>
+    {% endfor %}
+</ul>
+{% endblock %}

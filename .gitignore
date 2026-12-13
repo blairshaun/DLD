@@ -18,6 +18,11 @@ __pycache__/
 # Local environment configuration
 .env
 
+# Local databases
+*.db
+*.sqlite
+*.sqlite3
+
 # VS Code local workspace settings
 .vscode/
 
