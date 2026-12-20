@@ -1,0 +1,47 @@
+{
+  "also_known_as": "Machine Maintenance Log",
+  "sections": [
+    {
+      "key": "cycle",
+      "label": "Disinfection",
+      "requires_signature": true,
+      "help": "Placeholder section. The paper machine log will replace these fields."
+    }
+  ],
+  "fields": [
+    {
+      "key": "cycle_completed",
+      "label": "Disinfection completed",
+      "section_key": "cycle",
+      "data_type": "choice",
+      "required": true,
+      "options": [
+        {"value": "yes", "label": "Yes"},
+        {"value": "no", "label": "No"}
+      ]
+    },
+    {
+      "key": "contact_minutes",
+      "label": "Contact time",
+      "section_key": "cycle",
+      "data_type": "integer",
+      "required": true,
+      "unit": "minutes",
+      "help": "Placeholder range until the paper log arrives."
+    },
+    {
+      "key": "notes",
+      "label": "Notes",
+      "section_key": "cycle",
+      "data_type": "text",
+      "required": false,
+      "multiline": true
+    }
+  ],
+  "validation_limits": {
+    "contact_minutes": {
+      "min": 0,
+      "max": 240
+    }
+  }
+}

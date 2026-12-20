@@ -31,7 +31,12 @@ postgres = [
 where = ["src"]
 
 [tool.setuptools.package-data]
-dld = ["templates/*.html"]
+dld = [
+    "templates/*.html",
+    "templates/partials/*.html",
+    "form_templates/*.json",
+    "static/*",
+]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

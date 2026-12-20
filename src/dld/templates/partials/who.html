@@ -1,0 +1,7 @@
+<div class="who">
+    <p>Signed in as <strong>{{ user.display_name }}</strong> ({{ user.role }})</p>
+    <form method="post" action="/logout">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        <button type="submit">Sign out</button>
+    </form>
+</div>
